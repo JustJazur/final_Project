@@ -1,7 +1,6 @@
 /*
  * Course: COEN 2210 - Introduction to Programming
- * Name: [Jazer Ramos Muniz]
- * Partner: [Sebastian A. Feliciano]
+ * Name: [Sebastian A. Feliciano] and [Jazer Ramos Muniz]
  * Project: Final Project - Swing State County Results
  * Description: [Shows, searches, and averages the county observations.]
  * Due Date: [12/2/2026]

@@ -1,6 +1,5 @@
 /*
- * Name: [Jazer Ramos Muniz]
- * Partner: [Sebastian A. Feliciano]
+ * Name: [Sebastian A. Feliciano] and [Jazer Ramos Muniz]
  */
 #ifndef OBSERVATIONS_H // Starts the include guard so this header is read only once
 #define OBSERVATIONS_H // Defines the guard name for the rest of the file
