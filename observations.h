@@ -1,6 +1,6 @@
 /*
- * Name: [Sebastian A. Feliciano]
- * Partner: [Jazer Ramos Muniz]
+ * Name: [Jazer Ramos Muniz]
+ * Partner: [Sebastian A. Feliciano]
  */
 #ifndef OBSERVATIONS_H // Starts the include guard so this header is read only once
 #define OBSERVATIONS_H // Defines the guard name for the rest of the file
@@ -23,7 +23,7 @@ struct Observation { // Groups the fields of one county result
 
 // Functions implemented in dataframe.cpp (Person 1)
 bool loadFromFile(Observation data[], int capacity, int &count, const string &filename); // Reads the CSV into the array and reports success
-bool saveToFile(const Observation data[], int capacity, const string &filename); // Writes occupied observations to the CSV and reports success
+bool saveToFile(const Observation data[], int capacity, const string &filename); // Writes occupied observations to the CSV and reports success aswell
 void addObservation(Observation data[], int capacity, int &count); // Inserts a new observation and updates the count
 void deleteObservation(Observation data[], int capacity, int &count); // Marks an observation's slot as empty and updates the count
 
