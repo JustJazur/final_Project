@@ -22,12 +22,12 @@ void showHistogram(const Observation data[], int capacity); // For option 9 coun
 
 int main() { // Starts the program
     Observation data[CAPACITY]; // Stores up to 100 county observations
-    int count = 0; // Counts how many observations are occupied
-    int choice = 0; // Stores the menu option
-    int id = 0; // Stores an ID typed by the user
-    bool found = false; // Tells us if an ID was found
-    string line; // Stores one whole line typed by the user of the program
-    bool done = false; // Controls the menu loop and will also be used to end the program
+    int count = 0;
+    int choice = 0;
+    int id = 0;
+    bool found = false;
+    string line;
+    bool done = false;
 
     while (!done) {
         cout << "\nCoRe Data Analyzer APPLICATION\n";

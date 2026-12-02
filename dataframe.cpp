@@ -7,12 +7,12 @@
  */
 
 #include "observations.h" // Brings in the struct and the prototypes
-#include <iostream> // Provides cin and cout
-#include <iomanip> // Provides fixed and setprecision
-#include <sstream> // Provides istringstream for checking input
-#include <fstream> // Provides ifstream and ofstream
-#include <cstdlib> // Provides exit, used only when the input ends
-using namespace std; // Lets us write cout instead of std::cout
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <fstream>
+#include <cstdlib>
+using namespace std;
 
 int findIndexById(const Observation data[], int capacity, int id) { // Finds an occupied slot by its ID
     for (int i = 0; i < capacity; i++) { // Checks every slot
