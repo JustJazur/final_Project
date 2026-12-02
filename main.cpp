@@ -186,7 +186,7 @@ int main() { // Starts the program
         }
     }
 
-    cout << "Goodbye." << endl; // Says goodbye lol
+    cout << "Goodbye lol." << endl; // Says goodbye lol
     return 0;
 }
 
