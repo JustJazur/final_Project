@@ -18,6 +18,7 @@ void selectionSort(double values[], int count); // Sorts the values from smalles
 double calculateMedian(const double sortedValues[], int count); // Finds the middle value of sorted values
 void displayModes(const double sortedValues[], int count); // Prints the most repeated value or values
 bool isWholeNumber(const string &text, int &value); // Accepts the text only when it is one whole number
+void showHistogram(const Observation data[], int capacity); // For option 9 counts dem_share in 10-point ranges
 
 int main() { // Starts the program
     Observation data[CAPACITY]; // Stores up to 100 county observations
