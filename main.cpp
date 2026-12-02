@@ -87,23 +87,23 @@ int main() { // Starts the program
                 }
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
-                break; // Leaves the switch
+                break;
             case 3: // Adds a new observation
                 addObservation(data, CAPACITY, count); // Asks for the data and stores it
                 pressAnyKey("");
-                break; // Leaves the switch
+                break;
             case 4: // Deletes one observation
                 deleteObservation(data, CAPACITY, count); // Empties the chosen slot
                 pressAnyKey("");
-                break; // Leaves the switch
+                break;
             case 5: // Finds observations by state
                 findByState(data, CAPACITY); // Prints every match
                 pressAnyKey("");
-                break; // Leaves the switch
+                break;
             case 6: // Finds observations by county
                 findByCounty(data, CAPACITY); // Prints every match
                 pressAnyKey("");
-                break; // Leaves the switch
+                break;
             case 7: // Saves to the file
                 cout << "\nSAVING TO FILE\n";
                 cout << "---------------------------------------------------\n";
