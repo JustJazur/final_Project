@@ -25,8 +25,8 @@ int main() { // Starts the program
     int choice = 0; // Stores the menu option
     int id = 0; // Stores an ID typed by the user
     bool found = false; // Tells us if an ID was found
-    string line; // Stores one whole line typed by the user
-    bool done = false; // Controls the menu loop
+    string line; // Stores one whole line typed by the user of the program
+    bool done = false; // Controls the menu loop and will also be used to end the program
 
     while (!done) {
         cout << "\nCoRe Data Analyzer APPLICATION\n";
@@ -39,7 +39,7 @@ int main() { // Starts the program
         cout << "6. Find observation by county\n"; 
         cout << "7. Save observation to file\n"; 
         cout << "8. Load observation from file\n"; 
-        cout << "9. Create Histogram (Bonus)\n";
+        cout << "9. Create Histogram\n";
         cout << "10. Calculate Measures of Central Tendency\n"; 
         cout << "11. Exit application\n"; 
         cout << "--------------------------\n";
@@ -56,7 +56,7 @@ int main() { // Starts the program
             case 1: // Shows the table
                 displayDataFrame(data, CAPACITY); // Prints every occupied observation
                 pressAnyKey("");
-                break; // Leaves the switch
+                break;
             case 2: // Shows one observation by its ID
                 cout << "\nDISPLAYING AN OBSERVATION\n";
                 cout << "---------------------------------------------------\n";
@@ -65,7 +65,7 @@ int main() { // Starts the program
                 if (!isWholeNumber(line, id)) { // Checks that the whole line is one whole number
                     cout << "Invalid ID.\n"; // Reports bad input
                     pressAnyKey("");
-                    break; // Leaves the switch
+                    break;
                 }
                 found = false; // Starts the search with no match
                 cout << "---------------------------------------------------\n";
@@ -81,7 +81,7 @@ int main() { // Starts the program
                         found = true; // Remembers that we found it
                     }
                 }
-                if (!found) { // Checks if nothing matched
+                if (!found) { // Checks if nothing matched lol
                     cout << "Did not find any observation with that id!\n"; // Reports no match
                 }
                 cout << "---------------------------------------------------\n";
@@ -113,7 +113,7 @@ int main() { // Starts the program
                 }
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
-                break; // Leaves the switch
+                break;
             case 8: // Loads from the file
                 cout << "\nLOADING FROM FILE\n";
                 cout << "---------------------------------------------------\n";
@@ -124,11 +124,11 @@ int main() { // Starts the program
                 }
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
-                break; // Leaves the switch
-            case 9: // Histogram is not built yet
-                cout << "Not implemented\n"; // Says it is not done
-                break; // Leaves the switch
-            case 10: { // Calculates mean, median, and mode for one column
+                break;
+            case 9: // Creates a histogram
+                showHistogram(data, CAPACITY); // Calls the histogram function
+                break;
+            case 10: { // Calculates mean, median, and mode for one column we are making
                 cout << "\nMEASURES OF CENTRAL TENDENCY BY COLUMN\n";
                 cout << "---------------------------------------------------\n";
                 cout << "Enter COLUMN name: "; // Asks which column to use
@@ -137,8 +137,8 @@ int main() { // Starts the program
                 cout << "---------------------------------------------------\n";
 
                 if (columnName != "total_votes" && columnName != "dem_votes"
-                    && columnName != "rep_votes" && columnName != "dem_share") { // Checks the column name
-                    cout << "The selected column name is not valid!\n"; // Reports the bad name
+                    && columnName != "rep_votes" && columnName != "dem_share") { // Checks the column name lol
+                    cout << "The selected column name is not valid!\n"; // Reports the bad name and will not calculate anything
                 } else {
                     double values[CAPACITY]; // Stores the chosen column for each observation
                     int valueCount = 0; // Counts the stored values
@@ -174,19 +174,19 @@ int main() { // Starts the program
                 }
                 cout << "---------------------------------------------------\n";
                 pressAnyKey("");
-                break; // Leaves the switch
+                break;
             }
             case 11: // Ends the program
                 done = true; // Stops the menu loop
-                break; // Leaves the switch
+                break;
             default: // Runs for any other input
-                pressAnyKey("Invalid option!"); // Pauses after an invalid menu selection
-                break; // Leaves the switch
+                pressAnyKey("Invalid option!"); // Pauses after an invalid menu option
+                break;
         }
     }
 
-    cout << "Goodbye!" << endl; // Says goodbye after the menu loop ends
-    return 0; // Ends the program successfully
+    cout << "Goodbye." << endl; // Says goodbye lol
+    return 0;
 }
 
 bool isWholeNumber(const string &text, int &value) { // Accepts the text only when it is one whole number
@@ -196,7 +196,7 @@ bool isWholeNumber(const string &text, int &value) { // Accepts the text only wh
         return false;
     }
     in >> ws; // Skips spaces after the number
-    if (!in.eof()) { // Rejects leftover text such as 3abc or 12.5
+    if (!in.eof()) { // Rejects leftover text like 3abc or 12.5
         return false;
     }
     value = number; // Accepts the number
@@ -263,4 +263,38 @@ void displayModes(const double sortedValues[], int count) { // Prints the most r
         }
     }
     cout << '\n'; // Ends the mode line
+}
+
+void showHistogram(const Observation data[], int capacity) { // Counts dem_share in 10-point ranges and draws stars
+    int bins[10] = {0}; // Counts the observations in each range, 0-9 up to 90-100
+    int total = 0; // Counts all occupied observations
+
+    for (int i = 0; i < capacity; i++) { // Checks every slot
+        if (!data[i].isEmpty) { // Only occupied slots
+            int bin = static_cast<int>(data[i].demShare / 10); // Picks the range from the share
+            if (bin > 9) { // A share of exactly 100 goes in the last range
+                bin = 9;
+            }
+            bins[bin]++; // Counts this observation in its range
+            total++; // Counts it in the total
+        }
+    }
+
+    cout << "\nHISTOGRAM OF DEM_SHARE\n---------------------------------------------------\n";
+    if (total == 0) { // Nothing to draw
+        cout << "The Data Frame is empty!\n";
+    } else {
+        for (int b = 0; b < 10; b++) { // One line for each range
+            int low = b * 10; // First value in the range
+            int high = (b == 9) ? 100 : low + 9; // Last value in the range
+            string label = to_string(low) + "-" + to_string(high); // Text such as 10-19
+            cout << left << setw(9) << label << "| "; // Prints the label in a fixed-width column
+            for (int k = 0; k < bins[b]; k++) { // One star for each observation
+                cout << '*';
+            }
+            cout << " " << bins[b] << '\n'; // Shows the count at the end
+        }
+    }
+    cout << "---------------------------------------------------\n";
+    pressAnyKey(""); // Waits for Enter
 }
